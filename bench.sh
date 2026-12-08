@@ -50,7 +50,7 @@ set -e
 T_SRC_FETCH=$(sub "$t0" "$(now)")
 DL_SIZE=$(du -sh "$BR2_DL_DIR" | cut -f1)
 DL_BYTES=$(du -sb "$BR2_DL_DIR" | cut -f1)
-DL_COUNT=$(find "$BR2_DL_DIR" -type f ! -name '*.hash' | wc -l)
+DL_COUNT=$(find "$BR2_DL_DIR" -mindepth 1 -maxdepth 1 -type d | wc -l)
 
 # ---------------------------------------------------------------- 2. BUILD
 log "BUILD : make (toolchain, U-Boot, ATF, noyau, rootfs, sdcard.img)"
@@ -118,7 +118,7 @@ cat <<EOF
  PHASE                                          SECONDES      DURÉE
  1. Fetch Buildroot (tarball)              $(printf '%12s' "$T_BR_FETCH")   $(hms "$T_BR_FETCH")
  2. Fetch sources (make source)            $(printf '%12s' "$T_SRC_FETCH")   $(hms "$T_SRC_FETCH")
-    -> $DL_COUNT archives, $DL_SIZE
+    -> $DL_COUNT paquets téléchargés, $DL_SIZE
  3. Compilation + image (make)             $(printf '%12s' "$T_BUILD")   $(hms "$T_BUILD")
 --------------------------------------------------------------------------------
  TOTAL                                     $(printf '%12s' "$T_TOTAL")   $(hms "$T_TOTAL")
